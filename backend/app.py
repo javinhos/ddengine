@@ -25,7 +25,11 @@ except ImportError:
     pass
 
 app = Flask(__name__)
-CORS(app, origins=["http://localhost:5173", "http://localhost:3000"])
+CORS(app, origins=[
+    "http://localhost:5173",
+    "http://localhost:3000",
+    "https://ddengine.vercel.app"
+])
 
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///ddengine.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
